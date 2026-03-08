@@ -30,19 +30,17 @@ try:
         clock.tick()
         os.exitpoint()
         img = sensor.snapshot(chn=CAM_CHN_ID_0)
-
         img_gr=img.to_grayscale(copy=True)
+        img_gr=img_gr.binary([(102, 170)])
+        circles = img_gr.find_circles(threshold=6000)
 
 
-        circles=img_gr.find_circles((0,0,1024,768),threshold=1500,\
-                                    x_margin=20,\
-                                    y_margin=20,\
-                                    r_margin=20,\
-                                    r_max=50,\
-                                    r_min=15)
 
         for circle in circles:
-            img.draw_circle(line.x(),line.y(),line.r(),color=(0,255,0),thickness=5)
+           img.draw_circle(circle.circle(), color=(1, 147, 230), thickness=3)
+
+
+
         img.draw_string_advanced(50, 50, 80, "fps: {}".format(clock.fps()), color=(255, 0, 0))
         img.compressed_for_ide()
         Display.show_image(img)
